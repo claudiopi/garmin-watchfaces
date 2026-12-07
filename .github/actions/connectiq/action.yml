@@ -45,7 +45,7 @@ runs:
         if [ -z "$GARMIN_USERNAME" ] || [ -z "$GARMIN_PASSWORD" ]; then
           echo "::error::Secrets GARMIN_USERNAME and GARMIN_PASSWORD are missing."; exit 1
         fi
-        connect-iq-sdk-manager agreement accept --acceptance-hash="$AGREEMENT_HASH"
+        connect-iq-sdk-manager agreement accept --agreement-hash="$AGREEMENT_HASH"
         connect-iq-sdk-manager login
         connect-iq-sdk-manager sdk set "$SDK_VERSION"
         sdk="$(connect-iq-sdk-manager sdk current-path)"

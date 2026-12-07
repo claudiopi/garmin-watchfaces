@@ -61,6 +61,7 @@ to `common/` on the second copy, not before.
 | No dead code, no duplicated concept, no stale doc. | `reviewer` agent |
 | A face stays simple: a new data field or setting needs a reason in its pull request, and the README's "Not yet" lists what was turned down. | `reviewer` agent, a person |
 | Battery first: no drawing work each second beyond copying the buffer; always-on mode draws only the time. | `reviewer` agent, [ADR 0003](docs/adr/0003-battery-budget.md) |
+| Dependencies (GitHub Actions, the SDK manager) stay current through weekly Renovate PRs a person merges. | `renovate.json`, `renovate.yml` |
 | Never commit `developer_key.*`. | `.gitignore` |
 | Versions follow SemVer, in the face's manifest only; a release is the tag `<face>-vX.Y.Z`. | `scripts/release.ps1` |
 | Never force push to `main`; changes reach it through pull requests. | `.claude/settings.json`, branch protection |

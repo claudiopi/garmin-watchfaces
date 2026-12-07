@@ -83,6 +83,11 @@ def generate_time_font() -> None:
     lines = [re.sub(r"\b(y|height|yoffset)=(-?\d+)", stretch, line) for line in lines]
     height = round(height * TIME_STRETCH)
 
+    # Connect IQ reads a glyph's coverage from its color, not only its alpha: white edges with low alpha come
+    # out solid and jagged. Premultiplied glyphs (gray edges) keep the antialiasing.
+    alpha = sheet.getchannel("A")
+    sheet = Image.merge("RGBA", (alpha, alpha, alpha, alpha))
+
     out = ROOT / "resources" / "fonts"
     sheet.save(out / "time.png")
     (out / "time.fnt").write_text(

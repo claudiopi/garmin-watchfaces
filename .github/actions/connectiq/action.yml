@@ -46,7 +46,7 @@ runs:
           echo "::error::Secrets GARMIN_USERNAME and GARMIN_PASSWORD are missing."; exit 1
         fi
         connect-iq-sdk-manager agreement accept --agreement-hash="$AGREEMENT_HASH"
-        connect-iq-sdk-manager login
+        connect-iq-sdk-manager login --log-level=debug
         connect-iq-sdk-manager sdk set "$SDK_VERSION"
         sdk="$(connect-iq-sdk-manager sdk current-path)"
         echo "CIQ_SDK=$sdk" >> "$GITHUB_ENV"

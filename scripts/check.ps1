@@ -109,7 +109,12 @@ function Invoke-Tests([string]$sdk, [string]$face, [string]$device, [string]$wor
         Start-Sleep -Seconds 10
     }
     $testFlag = if ($IsWindows) { '/t' } else { '-t' }
-    $output = (& (Get-Tool $sdk 'monkeydo') $prg $device $testFlag 2>&1) -join "`n"
+    # A simulator that just started can take a while to accept connections, longer on a CI runner.
+    for ($try = 0; $try -lt 12; $try++) {
+        $output = (& (Get-Tool $sdk 'monkeydo') $prg $device $testFlag 2>&1) -join "`n"
+        if ($output -notmatch 'Unable to connect to simulator') { break }
+        Start-Sleep -Seconds 10
+    }
     if ($output -match 'PASSED \(passed=(\d+)') {
         $passed = [int]$Matches[1]
         if ($passed -ne $expected) { $failures.Add("The simulator ran $passed tests but the sources declare $expected") }

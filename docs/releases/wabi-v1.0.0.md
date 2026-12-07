@@ -1,4 +1,4 @@
-The first release of **Wabi**, a simple watch face for the fēnix 8 47 mm and fēnix 8 Pro 47 mm.
+The first release of **Wabi**, a simple watch face for Garmin watches with a 454-pixel round AMOLED screen.
 
 ## What's in it
 
@@ -17,8 +17,22 @@ Download the `.prg` for your watch, connect it over USB, copy the file to `GARMI
 
 | Watch | File |
 | --- | --- |
-| fēnix 8 47 mm | `Wabi-fenix847mm.prg` |
-| fēnix 8 Pro 47 mm | `Wabi-fenix8pro47mm.prg` |
+| Approach S70 47mm | `Wabi-approachs7047mm.prg` |
+| Approach S72 47mm | `Wabi-approachs7247mm.prg` |
+| D2 Mach 2 | `Wabi-d2mach2.prg` |
+| D2 Mach 2 Pro | `Wabi-d2mach2pro.prg` |
+| Descent Mk3i 51mm | `Wabi-descentmk351mm.prg` |
+| epix Pro (Gen 2) 51mm / D2 Mach 1 Pro / tactix 7 - AMOLED Edition | `Wabi-epix2pro51mm.prg` |
+| fēnix 8 47mm / 51mm / tactix 8 47mm / 51mm / quatix 8 47mm / 51mm | `Wabi-fenix847mm.prg` |
+| fēnix 8 Pro 47mm / 51mm / MicroLED / quatix 8 Pro 47mm / 51mm | `Wabi-fenix8pro47mm.prg` |
+| fēnix 9 47mm / 51mm | `Wabi-fenix947mm.prg` |
+| fēnix 9 Pro 47mm | `Wabi-fenix9pro47mm.prg` |
+| Forerunner 570 47mm | `Wabi-fr57047mm.prg` |
+| Forerunner 965 | `Wabi-fr965.prg` |
+| Forerunner 970 | `Wabi-fr970.prg` |
+| MARQ (Gen 3) Athlete / Adventurer / Aviator / Commander / Golfer / Diver | `Wabi-marq3.prg` |
+| Venu 3 | `Wabi-venu3.prg` |
+| Venu 4 45mm / D2 Air X15 | `Wabi-venu445mm.prg` |
 
 The time digits are drawn from Saira Condensed and the icons from Noto Emoji, both under the
 [SIL Open Font License 1.1](https://openfontlicense.org).

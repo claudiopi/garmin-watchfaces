@@ -17,6 +17,29 @@ Active calories are the day's total minus the resting calories burned since midn
 them, so the resting part is an estimate from the user profile; without a full profile the chip
 shows a dash.
 
+## Devices
+
+Every watch with a 454-pixel round AMOLED screen and Connect IQ 5 or later:
+
+| Watch | Device id |
+| --- | --- |
+| Approach S70 47mm | `approachs7047mm` |
+| Approach S72 47mm | `approachs7247mm` |
+| D2 Mach 2 | `d2mach2` |
+| D2 Mach 2 Pro | `d2mach2pro` |
+| Descent Mk3i 51mm | `descentmk351mm` |
+| epix Pro (Gen 2) 51mm / D2 Mach 1 Pro / tactix 7 - AMOLED Edition | `epix2pro51mm` |
+| fēnix 8 47mm / 51mm / tactix 8 47mm / 51mm / quatix 8 47mm / 51mm | `fenix847mm` |
+| fēnix 8 Pro 47mm / 51mm / MicroLED / quatix 8 Pro 47mm / 51mm | `fenix8pro47mm` |
+| fēnix 9 47mm / 51mm | `fenix947mm` |
+| fēnix 9 Pro 47mm | `fenix9pro47mm` |
+| Forerunner 570 47mm | `fr57047mm` |
+| Forerunner 965 | `fr965` |
+| Forerunner 970 | `fr970` |
+| MARQ (Gen 3) Athlete / Adventurer / Aviator / Commander / Golfer / Diver | `marq3` |
+| Venu 3 | `venu3` |
+| Venu 4 45mm / D2 Air X15 | `venu445mm` |
+
 ## Settings
 
 | Setting | Options | Default |
@@ -48,7 +71,7 @@ source/
   Chip.mc           one chip's content
   Settings.mc       settings and color themes
   SettingsMenu.mc   the settings menu on the watch
-test/               layout tests on the supported screen size
+test/               layout tests on the 454-pixel screen
 resources/          English strings, time font, icons, backgrounds, settings
 resources-spa/      Spanish strings
 tools/              generate_assets.py and the open fonts it uses

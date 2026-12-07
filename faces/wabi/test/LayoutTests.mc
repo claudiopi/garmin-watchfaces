@@ -45,7 +45,7 @@ function arcLayoutChipsDoNotOverlap(logger as Logger) as Boolean {
 // Helpers for the layout tests; (:test) keeps them out of the watch face build.
 (:test)
 module LayoutAssert {
-    // Screen sizes of the devices in the manifest: fenix 8 47 mm and fenix 8 Pro 47 mm, both AMOLED.
+    // Screen sizes of the devices in the manifest: all of them are 454-pixel round AMOLED.
     const SIZES = [454];
 
     // A pill is a w x h rectangle with round ends: it fits when both end circles fit.

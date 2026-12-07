@@ -16,7 +16,7 @@ jobs:
     # Pull requests from forks get no secrets, so they can't download the SDK's devices; a maintainer
     # runs the check on a branch of the repo instead.
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

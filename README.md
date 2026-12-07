@@ -19,7 +19,7 @@ during the day, large enough to read at a glance, and nothing else.
 
 | Face | What it shows | Devices |
 | --- | --- | --- |
-| [Wabi](faces/wabi) | Time, watch battery, Body Battery, active calories, steps, heart rate, watch temperature | fēnix 8 47 mm and fēnix 8 Pro 47 mm (AMOLED) |
+| [Wabi](faces/wabi) | Time, watch battery, Body Battery, active calories, steps, heart rate, watch temperature | 16 watches with a 454-pixel round AMOLED screen: fēnix 8 and 9, epix Pro, Forerunner 570, 965 and 970, Venu 3 and 4, MARQ, D2, Descent and Approach ([full list](faces/wabi#devices)) |
 
 ## Install
 
@@ -38,7 +38,7 @@ What these faces leave out on purpose, or can't do yet:
 - **Training Readiness.** Garmin doesn't give it to third-party watch faces.
 - **Opening the temperature widget.** The watch has no shortcut to it for third-party faces, so the temperature chip does nothing when touched.
 - **Settings on the watch or phone for a sideloaded face.** They appear once Wabi is in the Store; until then, touch and hold the time.
-- **Other watches.** Wabi is drawn for a 454-pixel AMOLED screen; the fēnix 8 43 mm and the Solar (MIP) models need their own font sizes, backgrounds and colors.
+- **Other screens.** Wabi is drawn for a 454-pixel round AMOLED screen; smaller AMOLED watches and the MIP models (Solar, Enduro, Instinct) need their own font sizes, backgrounds and colors.
 - **Dates, weather, notifications, seconds.** Not planned: they make a face busier, not clearer.
 
 ## Build from source

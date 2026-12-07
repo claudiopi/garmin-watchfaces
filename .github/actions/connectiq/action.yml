@@ -4,9 +4,10 @@ description: >-
   developer key, and optionally the simulator on a virtual display for unit tests.
 
 inputs:
-  garmin-username:
-    required: true
-  garmin-password:
+  garmin-token:
+    description: >-
+      The token.json a `connect-iq-sdk-manager login` leaves in the Garmin/ConnectIQ folder. Password logins fail
+      on Garmin accounts with two-step verification; the token's refresh lasts a year.
     required: true
   developer-key:
     description: The developer key (developer_key.der), base64-encoded.
@@ -39,14 +40,12 @@ runs:
       env:
         SDK_VERSION: 9.3.0
         AGREEMENT_HASH: CC737BBBA104D7740D5BBCF27D0F6382
-        GARMIN_USERNAME: ${{ inputs.garmin-username }}
-        GARMIN_PASSWORD: ${{ inputs.garmin-password }}
+        GARMIN_TOKEN: ${{ inputs.garmin-token }}
       run: |
-        if [ -z "$GARMIN_USERNAME" ] || [ -z "$GARMIN_PASSWORD" ]; then
-          echo "::error::Secrets GARMIN_USERNAME and GARMIN_PASSWORD are missing."; exit 1
-        fi
+        if [ -z "$GARMIN_TOKEN" ]; then echo "::error::Secret GARMIN_TOKEN is missing."; exit 1; fi
+        mkdir -p ~/.Garmin/ConnectIQ
+        printf '%s' "$GARMIN_TOKEN" > ~/.Garmin/ConnectIQ/token.json
         connect-iq-sdk-manager agreement accept --agreement-hash="$AGREEMENT_HASH"
-        connect-iq-sdk-manager login --log-level=debug
         connect-iq-sdk-manager sdk set "$SDK_VERSION"
         sdk="$(connect-iq-sdk-manager sdk current-path)"
         echo "CIQ_SDK=$sdk" >> "$GITHUB_ENV"

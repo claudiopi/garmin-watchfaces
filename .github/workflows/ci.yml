@@ -24,8 +24,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/connectiq
         with:
-          garmin-username: ${{ secrets.GARMIN_USERNAME }}
-          garmin-password: ${{ secrets.GARMIN_PASSWORD }}
+          garmin-token: ${{ secrets.GARMIN_TOKEN }}
           developer-key: ${{ secrets.DEVELOPER_KEY_B64 }}
           simulator: 'true'
       - shell: pwsh

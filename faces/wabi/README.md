@@ -48,6 +48,8 @@ Every watch with a 454-pixel round AMOLED screen and Connect IQ 5 or later:
 | Background | Black, Topographic, Circuit | Circuit |
 | Batteries | Chips at the top, or arcs at the top and bottom | Arcs |
 
+<img alt="The five themes: Fire, Ice, Mint, Violet and White" src="../../docs/images/wabi-themes.png">
+
 Touching and holding the time cycles the color theme. The other settings change from Connect IQ on the phone, or from
 the watch face's menu, once the face comes from the Store: a sideloaded face gets neither.
 

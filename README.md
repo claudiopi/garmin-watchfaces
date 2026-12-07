@@ -12,7 +12,7 @@ Open-source [Connect IQ](https://developer.garmin.com/connect-iq/) watch faces t
 during the day, large enough to read at a glance, and nothing else.
 
 <p align="center">
-  <img alt="Wabi on a fenix 8 47 mm: a large orange time, battery and Body Battery as thin arcs along the top and bottom edges, and four chips with active calories, steps, heart rate and the watch's temperature, over a dark circuit pattern." src="docs/images/wabi.png" width="340">
+  <img alt="Wabi cycling through its five color themes: a large time with a color gradient, battery and Body Battery as thin arcs along the top and bottom edges, and four chips with active calories, steps, heart rate and the watch's temperature, over a dark circuit pattern." src="docs/images/wabi.png" width="340">
 </p>
 
 ## Faces

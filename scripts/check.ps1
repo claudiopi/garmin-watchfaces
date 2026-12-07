@@ -183,3 +183,4 @@ if ($failures.Count -gt 0) {
     exit 1
 }
 Write-Host 'All checks passed.' -ForegroundColor Green
+exit 0

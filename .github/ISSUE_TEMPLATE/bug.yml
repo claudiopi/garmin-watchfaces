@@ -1,0 +1,43 @@
+name: Bug report
+description: A face shows a wrong value, crashes, or looks broken.
+labels: [bug]
+body:
+  - type: dropdown
+    id: face
+    attributes:
+      label: Face
+      options: [Wabi]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release
+      description: The release you installed, as v1.0.0.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Watch model and firmware
+      description: Settings > System > About on the watch.
+      placeholder: fēnix 8 47 mm AMOLED, firmware 21.20
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: What did you see instead?
+      description: A photo of the watch helps most. Paste it here.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce

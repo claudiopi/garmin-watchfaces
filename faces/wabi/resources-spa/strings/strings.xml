@@ -1,0 +1,18 @@
+<strings>
+    <string id="AppName">Wabi</string>
+    <string id="ThousandsSeparator">.</string>
+    <string id="SettingsTitle">Ajustes</string>
+    <string id="ThemeTitle">Color</string>
+    <string id="ThemeIce">Hielo</string>
+    <string id="ThemeFire">Fuego</string>
+    <string id="ThemeMint">Menta</string>
+    <string id="ThemeViolet">Violeta</string>
+    <string id="ThemeWhite">Blanco</string>
+    <string id="BgTitle">Fondo</string>
+    <string id="BgBlack">Negro</string>
+    <string id="BgTopo">Topográfico</string>
+    <string id="BgCircuit">Circuito</string>
+    <string id="BatteryStyleTitle">Baterías</string>
+    <string id="BatteryStyleChips">Chips</string>
+    <string id="BatteryStyleArcs">Semicírculos</string>
+</strings>

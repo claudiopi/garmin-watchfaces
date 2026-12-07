@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Everything scripts/check.ps1 checks: rules, a build for every device of every face, the unit tests in the
+  # simulator, the test-count ratchet and the tested-functions floor. Its table lands in the run's summary.
+  check:
+    name: ⌚ Check
+    # Pull requests from forks get no secrets, so they can't download the SDK's devices; a maintainer
+    # runs the check on a branch of the repo instead.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/connectiq
+        with:
+          garmin-username: ${{ secrets.GARMIN_USERNAME }}
+          garmin-password: ${{ secrets.GARMIN_PASSWORD }}
+          developer-key: ${{ secrets.DEVELOPER_KEY_B64 }}
+          simulator: 'true'
+      - shell: pwsh
+        run: ./scripts/check.ps1
+
+  # The part of the check that needs no SDK, so pull requests from forks get feedback too.
+  rules:
+    name: 📏 Rules
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: ./scripts/check.ps1 -RulesOnly
+
+  pr-title:
+    name: 🏷️ PR title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      # The title becomes the squash commit, so it follows Conventional Commits.
+      # It is read from env, never interpolated into the script.
+      - shell: pwsh
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ($env:TITLE -notmatch '^(feat|fix|perf|refactor|docs|test|build|ci|chore|revert)(\([\w-]+\))?!?: \S') {
+            Write-Output "::error::PR title '$env:TITLE' must look like 'fix: short summary' (Conventional Commits)."
+            exit 1
+          }

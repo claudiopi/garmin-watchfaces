@@ -1,0 +1,20 @@
+{
+  "common": {
+    "pureFiles": [
+      "source/Format.mc",
+      "source/Palette.mc",
+      "source/Metrics.mc",
+      "source/HitMap.mc"
+    ],
+    "testCount": 16,
+    "testedFunctions": 12
+  },
+  "wabi": {
+    "pureFiles": [
+      "source/ChipLayout.mc",
+      "source/ArcLayout.mc"
+    ],
+    "testCount": 4,
+    "testedFunctions": 2
+  }
+}

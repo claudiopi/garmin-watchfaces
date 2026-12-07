@@ -1,0 +1,4 @@
+project.manifest = manifest.xml
+# Wabi's code and tests, plus the code and tests shared by every face in common/.
+# (:test) code is left out of normal builds.
+base.sourcePath = source;test;../../common/source;../../common/test

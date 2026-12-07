@@ -1,0 +1,24 @@
+<settings>
+    <setting propertyKey="@Properties.Theme" title="@Strings.ThemeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ThemeIce</listEntry>
+            <listEntry value="1">@Strings.ThemeFire</listEntry>
+            <listEntry value="2">@Strings.ThemeMint</listEntry>
+            <listEntry value="3">@Strings.ThemeViolet</listEntry>
+            <listEntry value="4">@Strings.ThemeWhite</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.BackgroundPattern" title="@Strings.BgTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.BgBlack</listEntry>
+            <listEntry value="1">@Strings.BgTopo</listEntry>
+            <listEntry value="2">@Strings.BgCircuit</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.BatteryStyle" title="@Strings.BatteryStyleTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.BatteryStyleChips</listEntry>
+            <listEntry value="1">@Strings.BatteryStyleArcs</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

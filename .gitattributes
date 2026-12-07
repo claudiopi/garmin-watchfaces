@@ -1,0 +1,4 @@
+# One line ending everywhere, so checks behave the same on every machine and in CI.
+* text=auto eol=lf
+*.png binary
+*.ttf binary

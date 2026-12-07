@@ -1,0 +1,8 @@
+<properties>
+    <!-- Index into Settings.THEMES (0 Ice, 1 Fire, 2 Mint, 3 Violet, 4 White). -->
+    <property id="Theme" type="number">1</property>
+    <!-- Background: 0 black, 1 topographic, 2 circuit. -->
+    <property id="BackgroundPattern" type="number">2</property>
+    <!-- Batteries: 0 chips at the top, 1 semicircles at the top (watch) and bottom (Body Battery). -->
+    <property id="BatteryStyle" type="number">1</property>
+</properties>

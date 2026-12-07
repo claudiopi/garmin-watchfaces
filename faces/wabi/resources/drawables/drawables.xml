@@ -1,0 +1,12 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
+    <!-- Contour line background; no dithering so black stays pure black (saves battery on AMOLED). -->
+    <bitmap id="BgTopo" filename="bg_topo.png" dithering="none"/>
+    <bitmap id="BgCircuit" filename="bg_circuit.png" dithering="none"/>
+    <!-- Chip icons. -->
+    <bitmap id="IcBolt" filename="ic_bolt.png"/>
+    <bitmap id="IcFire" filename="ic_fire.png"/>
+    <bitmap id="IcSteps" filename="ic_steps.png"/>
+    <bitmap id="IcHeart" filename="ic_heart.png"/>
+    <bitmap id="IcThermo" filename="ic_thermo.png"/>
+</drawables>

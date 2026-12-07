@@ -1,0 +1,75 @@
+name: Connect IQ SDK
+description: >-
+  Installs the Connect IQ SDK and the devices of every face's manifest on a Linux runner, with the
+  developer key, and optionally the simulator on a virtual display for unit tests.
+
+inputs:
+  garmin-username:
+    required: true
+  garmin-password:
+    required: true
+  developer-key:
+    description: The developer key (developer_key.der), base64-encoded.
+    required: true
+  simulator:
+    description: Also start the simulator, for unit tests.
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    # connect-iq-sdk-manager (github.com/lindell/connect-iq-sdk-manager-cli) downloads what Garmin's
+    # GUI SDK Manager does, without a GUI. The device files need a Garmin account.
+    - name: SDK manager
+      shell: bash
+      env:
+        VERSION: 0.8.4
+        SHA256: 5d57b8f9cfcd02d3b3f48e19d6daca0480e4c6f627926f15d8617ef8a6f57e0b
+      run: |
+        file="connect-iq-sdk-manager-cli_${VERSION}_Linux_x86_64.tar.gz"
+        curl -fsSL -o "$RUNNER_TEMP/$file" "https://github.com/lindell/connect-iq-sdk-manager-cli/releases/download/v$VERSION/$file"
+        echo "$SHA256  $RUNNER_TEMP/$file" | sha256sum -c -
+        tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" connect-iq-sdk-manager
+        echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+    # The SDK version and the hash of the SDK agreement the maintainer accepted. When Garmin changes the
+    # agreement, `connect-iq-sdk-manager agreement view` shows the new hash: read it, then update it here.
+    - name: SDK and devices
+      shell: bash
+      env:
+        SDK_VERSION: 9.3.0
+        AGREEMENT_HASH: CC737BBBA104D7740D5BBCF27D0F6382
+        GARMIN_USERNAME: ${{ inputs.garmin-username }}
+        GARMIN_PASSWORD: ${{ inputs.garmin-password }}
+      run: |
+        if [ -z "$GARMIN_USERNAME" ] || [ -z "$GARMIN_PASSWORD" ]; then
+          echo "::error::Secrets GARMIN_USERNAME and GARMIN_PASSWORD are missing."; exit 1
+        fi
+        connect-iq-sdk-manager agreement accept --acceptance-hash="$AGREEMENT_HASH"
+        connect-iq-sdk-manager login
+        connect-iq-sdk-manager sdk set "$SDK_VERSION"
+        sdk="$(connect-iq-sdk-manager sdk current-path)"
+        echo "CIQ_SDK=$sdk" >> "$GITHUB_ENV"
+        for manifest in faces/*/manifest.xml; do
+          connect-iq-sdk-manager device download --manifest="$manifest"
+        done
+
+    - name: Developer key
+      shell: bash
+      env:
+        KEY: ${{ inputs.developer-key }}
+      run: |
+        if [ -z "$KEY" ]; then echo "::error::Secret DEVELOPER_KEY_B64 is missing."; exit 1; fi
+        echo "$KEY" | base64 -d > developer_key.der
+
+    # The simulator needs a display: Xvfb gives it a virtual one.
+    - name: Simulator
+      if: inputs.simulator == 'true'
+      shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq xvfb libusb-1.0-0 libwebkit2gtk-4.1-0 libgtk-3-0 libsecret-1-0 libnotify4 libsm6 > /dev/null
+        missing="$(ldd "$CIQ_SDK/bin/simulator" | grep 'not found' || true)"
+        if [ -n "$missing" ]; then echo "::error::The simulator is missing libraries:"; echo "$missing"; exit 1; fi
+        Xvfb :99 -screen 0 1280x1024x24 &
+        echo "DISPLAY=:99" >> "$GITHUB_ENV"

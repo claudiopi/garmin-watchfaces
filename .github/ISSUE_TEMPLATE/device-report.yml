@@ -1,0 +1,22 @@
+name: Device report
+description: Ask for a watch that a face doesn't support yet, or report how it looks on yours.
+labels: [device]
+body:
+  - type: dropdown
+    id: face
+    attributes:
+      label: Face
+      options: [Wabi]
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Watch model and firmware
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What works, what doesn't
+      description: A photo of the watch helps most.
